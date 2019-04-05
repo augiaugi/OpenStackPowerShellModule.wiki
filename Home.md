@@ -1,5 +1,5 @@
 
-* Development Guidlines
-* Roadmap
-* Changelog
-* Known Issues
+* [Development Guidelines](https://github.com/augiaugi/OpenStackPowerShellModule/wiki/Development-Guidelines)
+* [Roadmap](https://github.com/augiaugi/OpenStackPowerShellModule/wiki/Roadmap)
+* [Changelog](https://github.com/augiaugi/OpenStackPowerShellModule/wiki/Changelog)
+* [Known Issues](https://github.com/augiaugi/OpenStackPowerShellModule/wiki/Known-Issues)
