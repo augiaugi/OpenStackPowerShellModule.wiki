@@ -1,0 +1,19 @@
+Is a set of features that will get available in next releases.
+  
+ - [Server] create new server (New-OSServer)
+ - [Port] create new port (New-OSPort)
+ - [Port] manage port AllowedAddressPairs (Get/Add/Remove-OSPortAllowedAddress)
+ - [Volume] create new volume (New-OSVolume)
+ - [Volume] create new volume snapshot (New-OSVolumeSnapshot)
+ - [Volume] create new volume backup (New-VolumeBackup)
+ - Identity
+	 - [Identity] all Set commands
+	 - [Region] Region management
+	 - [Policy] Policy management
+
+# Internal Radmap
+
+This includes all upcoming that impacts the core, there is no change or impact on the end user side.
+
+ - [Core] set id as default property if exists (Get-OSObjectIdentifierer)
+	 - does all objects have id property (metadata)?
