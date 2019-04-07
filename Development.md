@@ -2,7 +2,7 @@ OpenStack infrastructure
 
 [v-magine](https://cloudbase.it/v-magine)
 
-Development
+Code Development
 
 [Visual Studio Code](https://code.visualstudio.com/)
 
