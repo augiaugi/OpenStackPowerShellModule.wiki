@@ -11,7 +11,7 @@ Is a set of features that will get available in next releases.
 	 - [Identity] all Set commands
 	 - [Region] Region management
 	 - [Policy] Policy management
- - Confirm on all Remove or change comamnds
+ - Confirm on all Remove or change commands
 
 # Internal Radmap
 
