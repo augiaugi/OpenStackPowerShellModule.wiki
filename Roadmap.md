@@ -7,6 +7,7 @@ Is a set of features that will get available in next releases.
  - [Volume] create new volume snapshot (New-OSVolumeSnapshot)
  - [Volume] create new volume backup (New-VolumeBackup)
  - Identity
+	 - [Auth] Disconnect-OSAccount ([API ref](https://developer.openstack.org/api-ref/identity/v3/#revoke-token))
 	 - [Identity] all Set commands
 	 - [Region] Region management
 	 - [Policy] Policy management
