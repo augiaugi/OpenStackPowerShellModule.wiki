@@ -12,6 +12,7 @@ Is a set of features that will get available in next releases.
 	 - [Region] Region management
 	 - [Policy] Policy management
  - Confirm on all Remove or change commands
+ - [All] -Wait parameter on all Remove- commands (e.g. Remove-OSVolume - status: deleting) 
 
 # Internal Radmap
 
