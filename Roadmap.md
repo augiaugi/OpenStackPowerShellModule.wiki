@@ -20,4 +20,3 @@ This includes all upcoming that impacts the core, there is no change or impact o
 
  - [Core] set id as default property if exists (Get-OSObjectIdentifierer)
 	 - does all objects have id property (metadata)?
- - [Debug] -Invoke-OSApiRequest output Header for troubleshooting ([link](https://developer.openstack.org/api-ref/compute/#request-ids))
