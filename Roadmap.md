@@ -20,3 +20,8 @@ This includes all upcoming that impacts the core, there is no change or impact o
 
  - [Core] set id as default property if exists (Get-OSObjectIdentifierer)
 	 - does all objects have id property (metadata)?
+
+# Bugs
+
+ - Disconnect-OSAccount
+	 - Invoke-WebRequest : {"error": {"message": "You are not authorized to perform the requested action: identity:revoke_token.", "code": 403, "title": "Forbidden"}}
