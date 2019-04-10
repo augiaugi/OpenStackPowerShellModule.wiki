@@ -25,3 +25,4 @@ This includes all upcoming that impacts the core, there is no change or impact o
 
  - Disconnect-OSAccount
 	 - Invoke-WebRequest : {"error": {"message": "You are not authorized to perform the requested action: identity:revoke_token.", "code": 403, "title": "Forbidden"}}
+ - use Add-OSServerVolumeAttachment not Mount-OSVolume (same for Remove)
