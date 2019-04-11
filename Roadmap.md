@@ -18,6 +18,7 @@ This includes all upcoming that impacts the core, there is no change or impact o
  - [Core] set id as default property if exists (Get-OSObjectIdentifierer)
 	 - does all objects have id property (metadata)?
  - [Commands] pipline possition (use command without parametername Get-OSServer <id>)
+ - [Commands] allow null value for set (Description) use $psboundparameters 
 
 # Bugs
 
