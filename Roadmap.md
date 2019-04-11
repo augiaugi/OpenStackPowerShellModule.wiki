@@ -3,14 +3,13 @@ Is a set of features that will get available in next releases.
  - [Server] create new server (New-OSServer)
  - [Port] create new port (New-OSPort)
  - [Port] manage port AllowedAddressPairs (Get/Add/Remove-OSPortAllowedAddress)
- - [Volume] create new volume (New-OSVolume)
  - Identity
 	 - [Auth] Disconnect-OSAccount ([API ref](https://developer.openstack.org/api-ref/identity/v3/#revoke-token))
 	 - [Identity] all Set commands
 	 - [Region] Region management
 	 - [Policy] Policy management
  - Confirm on all Remove or change commands
- - [All] -Wait parameter on all Remove- commands (e.g. Remove-OSVolume - status: deleting) 
+ - [All] -Wait parameter on all Remove/New commands (e.g. Remove-OSVolume - status: deleting) 
 
 # Internal Radmap
 
