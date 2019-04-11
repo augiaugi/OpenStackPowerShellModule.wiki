@@ -4,8 +4,6 @@ Is a set of features that will get available in next releases.
  - [Port] create new port (New-OSPort)
  - [Port] manage port AllowedAddressPairs (Get/Add/Remove-OSPortAllowedAddress)
  - [Volume] create new volume (New-OSVolume)
- - [Volume] create new volume snapshot (New-OSVolumeSnapshot)
- - [Volume] create new volume backup (New-VolumeBackup)
  - Identity
 	 - [Auth] Disconnect-OSAccount ([API ref](https://developer.openstack.org/api-ref/identity/v3/#revoke-token))
 	 - [Identity] all Set commands
@@ -20,6 +18,7 @@ This includes all upcoming that impacts the core, there is no change or impact o
 
  - [Core] set id as default property if exists (Get-OSObjectIdentifierer)
 	 - does all objects have id property (metadata)?
+ - [Commands] pipline possition (use command without parametername Get-OSServer <id>)
 
 # Bugs
 
