@@ -1,39 +1,55 @@
 # Version 1.1
 ## Commands
 
-### Added
-
-* Add-OSPortAllowedAddressPair
-* Disable-OSImage
-* Disconnect-OSAccount
-* Enable-OSImage
-* Get-OSAggregate
-* Get-OSAvailabilityZone
-* Get-OSEndpoint
-* Get-OSHypervisorStatistic
-* Get-OSHypervisorUptime
-* Get-OSLimit
-* Get-OSPortAllowedAddressPair
-* Get-OSRegion
-* Get-OSSecurityGroupRule
-* Get-OSServerAction
-* Get-OSServerDiagnostic
-* Get-OSServerUsageAuditLog
-* Get-OSService
-* Get-OSSubnet
-* New-OSEndpoint
-* New-OSRegion
-* New-OSVolume
-* New-OSVolumeBackup
-* New-OSVolumeSnapshot
-* Remove-OSEndpoint
-* Remove-OSImage
-* Remove-OSNetwork
-* Remove-OSPortAllowedAddressPair
-* Remove-OSRegion
-* Remove-OSSecurityGroup
-* Remove-OSSecurityGroupRule
-* Remove-OSSubnet
+* [Add] Add-OSPortAllowedAddressPair
+* [Change] Add-OSServerVolumeAttachment
+* [Add] Disable-OSImage
+* [Add] Disconnect-OSAccount
+* [Add] Enable-OSImage
+* [Add] Get-OSAggregate
+* [Add] Get-OSAvailabilityZone
+* [Add] Get-OSEndpoint
+* [Change] Get-OSFlavor
+* [Change] Get-OSGroup
+* [Change] Get-OSGroupMember
+* [Add] Get-OSHypervisorStatistic
+* [Add] Get-OSHypervisorUptime
+* [Add] Get-OSLimit
+* [Change] Get-OSObjectIdentifierer
+* [Add] Get-OSPortAllowedAddressPair
+* [Change] Get-OSProject
+* [Add] Get-OSRegion
+* [Change] Get-OSSecurityGroup
+* [Add] Get-OSSecurityGroupRule
+* [Add] Get-OSServerAction
+* [Add] Get-OSServerDiagnostic
+* [Add] Get-OSServerUsageAuditLog
+* [Change] Get-OSServerVolumeAttachment
+* [Add] Get-OSService
+* [Add] Get-OSSubnet
+* [Change] Invoke-OSApiRequest
+* [Change] New-OSDomain
+* [Add] New-OSEndpoint
+* [Change] New-OSFlavor
+* [Add] New-OSRegion
+* [Change] New-OSServer
+* [Add] New-OSVolume
+* [Add] New-OSVolumeBackup
+* [Add] New-OSVolumeSnapshot
+* [Change] Remove-OSDomain
+* [Add] Remove-OSEndpoint
+* [Add] Remove-OSImage
+* [Add] Remove-OSNetwork
+* [Add] Remove-OSPortAllowedAddressPair
+* [Add] Remove-OSRegion
+* [Add] Remove-OSSecurityGroup
+* [Add] Remove-OSSecurityGroupRule
+* [Change] Remove-OSServerVolumeAttachment
+* [Add] Remove-OSSubnet
+* [Change] Restart-OSServer
+* [Change] Set-OSPort
+* [Change] Start-OSServer
+* [Change] Stop-OSServer
 
 # Version 1.0
 ## Commands
@@ -104,10 +120,9 @@
 
 # Get-ChangeLogReport
 
-`
 Function Get-StringHash([String] $String,$HashName = "MD5") 
 { 
-    $StringBuilder = New-Object System.Text.StringBuilder 
+$StringBuilder = New-Object System.Text.StringBuilder 
     [System.Security.Cryptography.HashAlgorithm]::Create($HashName).ComputeHash([System.Text.Encoding]::UTF8.GetBytes($String))|%{ 
     [Void]$StringBuilder.Append($_.ToString("x2")) 
     } 
@@ -168,4 +183,5 @@ foreach($CompareItem in $CompareItems)
 }
 
 $Report | ?{$_.Type -ne 'NoChange'} | sort Name | ft -AutoSize
-`
+
+$Report | ?{$_.Type -ne 'NoChange'} | sort Name | %{"[$($_.Type)] $($_.Name)"}
