@@ -177,4 +177,4 @@ $Report += $Object
 
 $Report | ?{$_.Type -ne 'NotChanged'} | sort Name | ft -AutoSize
 
-$Report | ?{$.Type -ne 'NotChanged'} | sort Name | %{"[$($.Type)] $($_.Name)"}
+$Report | ?{$.Type -ne 'NotChanged'} | sort Name | %{"[$($_.Type)] $($_.Name)"}
