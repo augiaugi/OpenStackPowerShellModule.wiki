@@ -9,6 +9,7 @@ Is a set of features that will get available in next releases.
 	 - [Policy] Policy management
  - Confirm on all Remove or change commands
  - [All] -Wait parameter on all Remove/New commands (e.g. Remove-OSVolume - status: deleting) 
+ - test for Powershell Core compatibility
 
 # Internal Radmap
 
