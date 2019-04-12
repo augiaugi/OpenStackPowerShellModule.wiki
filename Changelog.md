@@ -53,8 +53,7 @@
 
 # Version 1.0
 ## Commands
-
-### Added
+_initial commands_
 
 * Add-OSGroupMember
 * Add-OSServerInterface
