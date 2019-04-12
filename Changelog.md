@@ -101,3 +101,69 @@
 * Start-OSServer
 * Stop-OSServer
 * Write-OSLogging (internal)
+
+# Get-ChangeLogReport
+
+`Function Get-StringHash([String] $String,$HashName = "MD5") `
+`{ `
+    `$StringBuilder = New-Object System.Text.StringBuilder `
+    `[System.Security.Cryptography.HashAlgorithm]::Create($HashName).ComputeHash([System.Text.Encoding]::UTF8.GetBytes($String))|%{ `
+    `[Void]$StringBuilder.Append($_.ToString("x2")) `
+    `} `
+    `$StringBuilder.ToString() `
+`}`
+
+`$Version1Path = 'C:\Users\PC\Desktop\OpenStackPowerShellModule-1.0'`
+`$Version2Path = 'C:\Users\PC\Desktop\OpenStackPowerShellModule-1.1'`
+
+`#region Version 1`
+`cd $Version1Path`
+`Remove-Module OpenStack`
+`Import-Module .\OpenStack.psm1 -Force`
+`$CommandsVersion1 = Get-Command -Module OpenStack | Select Name, @{Name='Hash'; Expression={Get-StringHash -String $_.Definition}}`
+`#endregion`
+
+`#region Version 1`
+`cd $Version2Path`
+`Remove-Module OpenStack`
+`Import-Module .\OpenStack.psm1 -Force`
+`$CommandsVersion2 = Get-Command -Module OpenStack | Select Name, @{Name='Hash'; Expression={Get-StringHash -String $_.Definition}}`
+`#endregion`
+
+`$CompareItems = Compare-Object -ReferenceObject $CommandsVersion1.Name -DifferenceObject $CommandsVersion2.Name -IncludeEqual`
+
+`$Report = @()`
+`foreach($CompareItem in $CompareItems)`
+`{`
+    `$Object = [PSCustomObject]@{`
+        `Type = 'Unknown'`
+        `Name = $CompareItem.InputObject`
+    `}`
+
+    `if($CompareItem.SideIndicator -eq '=>')`
+    `{`
+        `$Object.Type = 'Add'`
+    `}`
+    `elseif($CompareItem.SideIndicator -eq '<=')`
+    `{`
+        `$Object.Type = 'Remove'`
+    `}`
+    `elseif($CompareItem.SideIndicator -eq '==')`
+    `{`
+        `$CommandVersion1 = $CommandsVersion1 | ?{$_.Name -eq $CompareItem.InputObject} `
+        `$CommandVersion2 = $CommandsVersion2 | ?{$_.Name -eq $CompareItem.InputObject} `
+
+        `if($CommandVersion1.Hash -ne $CommandVersion2.Hash)`
+        `{`
+            `$Object.Type = 'Change'`
+        `}`
+        `else`
+        `{`
+            `$Object.Type = 'NoChange'`
+        `}`
+    `}`
+
+    `$Report += $Object`
+`}`
+
+`$Report | ?{$_.Type -ne 'NoChange'} | sort Name | ft -AutoSize`
