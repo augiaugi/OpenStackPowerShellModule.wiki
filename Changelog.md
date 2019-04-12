@@ -2,41 +2,41 @@
 ## Commands
 
 * [Add] Add-OSPortAllowedAddressPair
-* [Change] Add-OSServerVolumeAttachment
+* [Changed] Add-OSServerVolumeAttachment
 * [Add] Disable-OSImage
 * [Add] Disconnect-OSAccount
 * [Add] Enable-OSImage
 * [Add] Get-OSAggregate
 * [Add] Get-OSAvailabilityZone
 * [Add] Get-OSEndpoint
-* [Change] Get-OSFlavor
-* [Change] Get-OSGroup
-* [Change] Get-OSGroupMember
+* [Changed] Get-OSFlavor
+* [Changed] Get-OSGroup
+* [Changed] Get-OSGroupMember
 * [Add] Get-OSHypervisorStatistic
 * [Add] Get-OSHypervisorUptime
 * [Add] Get-OSLimit
-* [Change] Get-OSObjectIdentifierer
+* [Changed] Get-OSObjectIdentifierer
 * [Add] Get-OSPortAllowedAddressPair
-* [Change] Get-OSProject
+* [Changed] Get-OSProject
 * [Add] Get-OSRegion
-* [Change] Get-OSSecurityGroup
+* [Changed] Get-OSSecurityGroup
 * [Add] Get-OSSecurityGroupRule
 * [Add] Get-OSServerAction
 * [Add] Get-OSServerDiagnostic
 * [Add] Get-OSServerUsageAuditLog
-* [Change] Get-OSServerVolumeAttachment
+* [Changed] Get-OSServerVolumeAttachment
 * [Add] Get-OSService
 * [Add] Get-OSSubnet
-* [Change] Invoke-OSApiRequest
-* [Change] New-OSDomain
+* [Changed] Invoke-OSApiRequest
+* [Changed] New-OSDomain
 * [Add] New-OSEndpoint
-* [Change] New-OSFlavor
+* [Changed] New-OSFlavor
 * [Add] New-OSRegion
-* [Change] New-OSServer
+* [Changed] New-OSServer
 * [Add] New-OSVolume
 * [Add] New-OSVolumeBackup
 * [Add] New-OSVolumeSnapshot
-* [Change] Remove-OSDomain
+* [Changed] Remove-OSDomain
 * [Add] Remove-OSEndpoint
 * [Add] Remove-OSImage
 * [Add] Remove-OSNetwork
@@ -44,12 +44,12 @@
 * [Add] Remove-OSRegion
 * [Add] Remove-OSSecurityGroup
 * [Add] Remove-OSSecurityGroupRule
-* [Change] Remove-OSServerVolumeAttachment
+* [Changed] Remove-OSServerVolumeAttachment
 * [Add] Remove-OSSubnet
-* [Change] Restart-OSServer
-* [Change] Set-OSPort
-* [Change] Start-OSServer
-* [Change] Stop-OSServer
+* [Changed] Restart-OSServer
+* [Changed] Set-OSPort
+* [Changed] Start-OSServer
+* [Changed] Stop-OSServer
 
 # Version 1.0
 ## Commands
@@ -170,17 +170,17 @@ foreach($CompareItem in $CompareItems)
 
         if($CommandVersion1.Hash -ne $CommandVersion2.Hash)
         {
-            $Object.Type = 'Change'
+            $Object.Type = 'Changed'
         }
         else
         {
-            $Object.Type = 'NoChange'
+            $Object.Type = 'NotChanged'
         }
     }
 
     $Report += $Object
 }
 
-$Report | ?{$_.Type -ne 'NoChange'} | sort Name | ft -AutoSize
+$Report | ?{$_.Type -ne 'NotChanged'} | sort Name | ft -AutoSize
 
-$Report | ?{$_.Type -ne 'NoChange'} | sort Name | %{"[$($_.Type)] $($_.Name)"}
+$Report | ?{$_.Type -ne 'NotChanged'} | sort Name | %{"[$($_.Type)] $($_.Name)"}
